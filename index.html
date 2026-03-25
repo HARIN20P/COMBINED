@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Car Service Booking</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            width: 350px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .message {
+            margin-top: 15px;
+            text-align: center;
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Car Service Booking</h2>
+
+    <input type="text" id="name" placeholder="Enter your name" required>
+
+    <input type="text" id="car" placeholder="Enter car model" required>
+
+    <select id="service">
+        <option value="">Select Service</option>
+        <option>Oil Change</option>
+        <option>Car Wash</option>
+        <option>Full Service</option>
+        <option>Repair</option>
+    </select>
+
+    <button onclick="bookService()">Book Service</button>
+
+    <div class="message" id="message"></div>
+</div>
+
+<script>
+function bookService() {
+    let name = document.getElementById("name").value;
+    let car = document.getElementById("car").value;
+    let service = document.getElementById("service").value;
+
+    if(name === "" || car === "" || service === "") {
+        document.getElementById("message").style.color = "red";
+        document.getElementById("message").innerText = "Please fill all fields!";
+        return;
+    }
+
+    document.getElementById("message").style.color = "green";
+    document.getElementById("message").innerText = 
+        "Thank you " + name + "! Your " + car + " is booked for " + service + ".";
+}
+</script>
+
+</body>
+</html>
